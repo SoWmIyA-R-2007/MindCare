@@ -6,6 +6,7 @@ import Auth from './pages/Auth';
 import Assessment from './pages/Assessment';
 import Result from './pages/Result';
 import Dashboard from './pages/Dashboard';
+import DatasetInfo from './pages/DatasetInfo';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
@@ -15,7 +16,6 @@ export default function App() {
   });
   const [latestResult, setLatestResult] = useState(null);
 
-  // Load latest assessment on mount if user exists
   useEffect(() => {
     if (user?.user_id) {
       fetch(`/api/assessment/latest?user_id=${user.user_id}`)
@@ -109,6 +109,8 @@ export default function App() {
               onTakeAssessment={() => setActiveTab('assessment')}
             />
           )}
+
+          {activeTab === 'info' && <DatasetInfo />}
         </main>
       </div>
 

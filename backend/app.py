@@ -400,3 +400,56 @@ def toggle_recommendation(req: ToggleRecRequest, db: sqlite3.Connection = Depend
     """, (1 if req.completed else 0, req.rec_id))
     db.commit()
     return {"success": True, "rec_id": req.rec_id, "completed": req.completed}
+
+@app.get("/api/dataset/info")
+def get_dataset_info():
+    dataset_path = os.path.join(os.path.dirname(__file__), "..", "dataset", "student_depression.csv")
+    if not os.path.exists(dataset_path):
+        raise HTTPException(status_code=404, detail="Dataset file not found")
+        
+    df = pd.read_csv(dataset_path)
+    
+    # Feature importances if model is loaded
+    feature_importances = []
+    if ml_artifacts and 'model_dep' in ml_artifacts:
+        importances = ml_artifacts['model_dep'].feature_importances_
+        feature_names = ml_artifacts.get('feature_cols', FEATURE_NAMES)
+        for name, imp in zip(feature_names, importances):
+            feature_importances.append({
+                "feature": name,
+                "importance": round(float(imp) * 100, 2)
+            })
+        feature_importances = sorted(feature_importances, key=lambda x: x["importance"], reverse=True)
+    
+    sample_records = df.head(30).to_dict(orient="records")
+    
+    return {
+        "total_rows": len(df),
+        "total_columns": len(df.columns),
+        "columns": list(df.columns),
+        "ml_info": {
+            "model_type": "RandomForestClassifier",
+            "n_estimators": 100,
+            "max_depth": 8,
+            "depression_accuracy": "93.59%",
+            "anxiety_accuracy": "93.00%",
+            "features_count": 10,
+            "feature_importances": feature_importances
+        },
+        "column_descriptions": [
+            {"name": "gender", "type": "Categorical", "desc": "0: Female, 1: Male"},
+            {"name": "age", "type": "Numeric", "desc": "Student age in years (18–26+)"},
+            {"name": "academic_pressure", "type": "Numeric (1–5)", "desc": "Perceived academic workload stress"},
+            {"name": "study_hours", "type": "Numeric", "desc": "Daily study hours (0–16)"},
+            {"name": "sleep_duration", "type": "Numeric", "desc": "Daily sleep duration in hours (3–10)"},
+            {"name": "stress_level", "type": "Numeric (1–10)", "desc": "Self-reported daily stress level"},
+            {"name": "physical_activity", "type": "Numeric (1–5)", "desc": "Daily physical activity & exercise rating"},
+            {"name": "appetite", "type": "Numeric (1–3)", "desc": "1: Low/Poor, 2: Moderate, 3: Healthy"},
+            {"name": "social_interaction", "type": "Numeric (1–5)", "desc": "Social interaction & support rating"},
+            {"name": "financial_stress", "type": "Numeric (1–5)", "desc": "Perceived financial stress rating"},
+            {"name": "depression_risk", "type": "Target (0–2)", "desc": "0: Low, 1: Medium, 2: High"},
+            {"name": "anxiety_risk", "type": "Target (0–2)", "desc": "0: Low, 1: Medium, 2: High"}
+        ],
+        "samples": sample_records
+    }
+

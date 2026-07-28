@@ -1,5 +1,5 @@
 import React from 'react';
-import { Brain, HeartPulse, LayoutDashboard, Home, LogIn, LogOut, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Brain, HeartPulse, LayoutDashboard, Home, LogIn, LogOut, Sparkles, Database } from 'lucide-react';
 
 export default function Navbar({ activeTab, setActiveTab, user, onLogout, onGuestLogin }) {
   return (
@@ -67,6 +67,17 @@ export default function Navbar({ activeTab, setActiveTab, user, onLogout, onGues
             >
               <LayoutDashboard className="w-4 h-4 text-indigo-400" /> Dashboard
             </button>
+
+            <button
+              onClick={() => setActiveTab('info')}
+              className={`px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-all ${
+                activeTab === 'info'
+                  ? 'bg-teal-500/15 text-teal-300 border border-teal-500/30'
+                  : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+              }`}
+            >
+              <Database className="w-4 h-4 text-cyan-400" /> Dataset & AI Info
+            </button>
           </nav>
 
           {/* User Profile / Auth Action */}
@@ -107,30 +118,36 @@ export default function Navbar({ activeTab, setActiveTab, user, onLogout, onGues
         </div>
 
         {/* Mobile Navigation bar */}
-        <div className="flex md:hidden border-t border-slate-800/80 py-2 justify-around text-xs">
+        <div className="flex md:hidden border-t border-slate-800/80 py-2 justify-around text-[11px]">
           <button 
             onClick={() => setActiveTab('home')}
-            className={`flex flex-col items-center gap-1 p-1 ${activeTab === 'home' ? 'text-teal-400' : 'text-slate-400'}`}
+            className={`flex flex-col items-center gap-0.5 p-1 ${activeTab === 'home' ? 'text-teal-400' : 'text-slate-400'}`}
           >
-            <Home className="w-4 h-4" /> Home
+            <Home className="w-3.5 h-3.5" /> Home
           </button>
           <button 
             onClick={() => setActiveTab('assessment')}
-            className={`flex flex-col items-center gap-1 p-1 ${activeTab === 'assessment' ? 'text-teal-400' : 'text-slate-400'}`}
+            className={`flex flex-col items-center gap-0.5 p-1 ${activeTab === 'assessment' ? 'text-teal-400' : 'text-slate-400'}`}
           >
-            <HeartPulse className="w-4 h-4" /> Assess
+            <HeartPulse className="w-3.5 h-3.5" /> Assess
           </button>
           <button 
             onClick={() => setActiveTab('result')}
-            className={`flex flex-col items-center gap-1 p-1 ${activeTab === 'result' ? 'text-teal-400' : 'text-slate-400'}`}
+            className={`flex flex-col items-center gap-0.5 p-1 ${activeTab === 'result' ? 'text-teal-400' : 'text-slate-400'}`}
           >
-            <Sparkles className="w-4 h-4" /> Result
+            <Sparkles className="w-3.5 h-3.5" /> Result
           </button>
           <button 
             onClick={() => setActiveTab('dashboard')}
-            className={`flex flex-col items-center gap-1 p-1 ${activeTab === 'dashboard' ? 'text-teal-400' : 'text-slate-400'}`}
+            className={`flex flex-col items-center gap-0.5 p-1 ${activeTab === 'dashboard' ? 'text-teal-400' : 'text-slate-400'}`}
           >
-            <LayoutDashboard className="w-4 h-4" /> Dashboard
+            <LayoutDashboard className="w-3.5 h-3.5" /> Dashboard
+          </button>
+          <button 
+            onClick={() => setActiveTab('info')}
+            className={`flex flex-col items-center gap-0.5 p-1 ${activeTab === 'info' ? 'text-teal-400' : 'text-slate-400'}`}
+          >
+            <Database className="w-3.5 h-3.5" /> Info
           </button>
         </div>
       </div>
