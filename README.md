@@ -166,41 +166,38 @@ MindCare/
 
 ## ⚡ How to Run Locally
 
-### 1. Prerequisites
-- **Python 3.10+** (Python 3.14 tested)
-- **Node.js 18+** & npm
+### 🚀 Option 1: One-Click Python Launcher (Recommended)
+You can launch both the **FastAPI Backend** and **React Vite Frontend** simultaneously with automatic browser opening using a single command:
 
-### 2. Backend Setup
 ```bash
-# Navigate to backend directory
+python run_app.py
+```
+This script will:
+1. Verify and train the ML model if `backend/model.pkl` is missing.
+2. Start the FastAPI backend server at `http://127.0.0.1:8000`.
+3. Start the React Vite frontend server at `http://localhost:3000`.
+4. Automatically open your browser to `http://localhost:3000`.
+5. Gracefully shut down both processes when you press `Ctrl+C`.
+
+---
+
+### 🛠️ Option 2: Manual Terminal Execution
+
+#### 1. Start Backend (FastAPI)
+```bash
 cd backend
-
-# Install Python dependencies (if needed)
-pip install fastapi uvicorn pydantic pandas scikit-learn joblib numpy
-
-# Train ML model (optional - model.pkl is pre-generated)
-python train.py
-
-# Start FastAPI server
 python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 FastAPI server runs at `http://localhost:8000`.
 
-### 3. Frontend Setup
+#### 2. Start Frontend (React + Vite)
 ```bash
-# In a new terminal, navigate to frontend directory
 cd frontend
-
-# Install node dependencies
 npm install
-
-# Build production bundle (optional verification)
-npm run build
-
-# Start Vite dev server
 npm run dev
 ```
 Open **`http://localhost:3000`** in your browser.
+
 
 ---
 
